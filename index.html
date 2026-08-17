@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LUXE — Architecture & Interior Design</title>
+  <meta name="description" content="LUXE is a premium architecture and interior design studio creating timeless spaces.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #111111;
+      --dark: #181818;
+      --cream: #f5f2eb;
+      --white: #ffffff;
+      --gold: #b89b5e;
+      --muted: #77736c;
+      --border: rgba(17,17,17,.13);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    /* =========================
+       LOADER
+    ========================= */
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      color: white;
+      font-family: var(--serif);
+      font-size: 52px;
+      letter-spacing: 14px;
+      animation: loaderPulse 1.5s infinite alternate;
+    }
+
+    @keyframes loaderPulse {
+      from { opacity: .35; }
+      to { opacity: 1; }
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 88px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      color: white;
+      transition: .45s ease;
+    }
+
+    .navbar.scrolled {
+      height: 72px;
+      background: rgba(17,17,17,.94);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 40px rgba(0,0,0,.12);
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 600;
+      letter-spacing: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: .3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      border: 1px solid rgba(255,255,255,.55);
+      padding: 13px 20px;
+      font-size: 10px;
+      letter-spacing: 1.7px;
+      transition: .3s;
+    }
+
+    .nav-cta:hover {
+      background: white;
+      color: var(--black);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,.45);
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      color: white;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(0,0,0,.65), rgba(0,0,0,.18)),
+        url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=90");
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      animation: heroZoom 12s ease-out forwards;
+    }
+
+    @keyframes heroZoom {
+      to { transform: scale(1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(1200px, 90%);
+      margin: auto;
+      padding-top: 80px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #ddd;
+      margin-bottom: 25px;
+      animation: fadeUp 1s .3s both;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(68px, 9vw, 145px);
+      line-height: .78;
+      font-weight: 500;
+      letter-spacing: -4px;
+      max-width: 950px;
+      animation: fadeUp 1s .45s both;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: #ddd;
+      font-style: italic;
+    }
+
+    .hero-description {
+      max-width: 450px;
+      margin-top: 38px;
+      color: #e5e5e5;
+      font-size: 14px;
+      line-height: 1.8;
+      animation: fadeUp 1s .65s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 35px;
+      animation: fadeUp 1s .8s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 175px;
+      padding: 17px 25px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,.55);
+      transition: .35s;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--black);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      color: white;
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--black);
+    }
+
+    .scroll-down {
+      position: absolute;
+      z-index: 2;
+      bottom: 35px;
+      right: 5vw;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #ddd;
+    }
+
+    .scroll-line {
+      width: 55px;
+      height: 1px;
+      background: rgba(255,255,255,.7);
+    }
+
+    /* =========================
+       GENERAL
+    ========================= */
+
+    section {
+      padding: 125px 6vw;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(50px, 6vw, 88px);
+      font-weight: 500;
+      line-height: .95;
+      letter-spacing: -2px;
+    }
+
+    .section-subtitle {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: 1s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about {
+      background: var(--cream);
+    }
+
+    .about-grid {
+      max-width: 1250px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 8vw;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      height: 700px;
+      object-fit: cover;
+      transition: transform 1s ease;
+    }
+
+    .about-image:hover img {
+      transform: scale(1.04);
+    }
+
+    .about-copy {
+      padding: 20px 0;
+    }
+
+    .about-copy .section-title {
+      max-width: 600px;
+    }
+
+    .about-text {
+      max-width: 520px;
+      margin-top: 35px;
+      color: #65615b;
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .text-link {
+      display: inline-flex;
+      margin-top: 35px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--black);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .mini-stat {
+      margin-top: 70px;
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .mini-stat strong {
+      font-family: var(--serif);
+      font-size: 65px;
+      font-weight: 500;
+    }
+
+    .mini-stat span {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       SERVICES
+    ========================= */
+
+    .services {
+      background: #eeeae1;
+    }
+
+    .services-header {
+      max-width: 1250px;
+      margin: auto auto 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+    }
+
+    .services-grid {
+      max-width: 1250px;
+      margin: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .service {
+      min-height: 145px;
+      display: grid;
+      grid-template-columns: 90px 1fr 1.2fr 50px;
+      align-items: center;
+      gap: 30px;
+      border-bottom: 1px solid var(--border);
+      transition: .45s;
+      cursor: default;
+    }
+
+    .service:hover {
+      padding: 0 25px;
+      background: #f8f6f1;
+    }
+
+    .service-number {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .service h3 {
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 500;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      max-width: 450px;
+    }
+
+    .service-arrow {
+      font-size: 25px;
+      transition: .3s;
+    }
+
+    .service:hover .service-arrow {
+      transform: translateX(8px);
+      color: var(--gold);
+    }
+
+    /* =========================
+       PROJECTS
+    ========================= */
+
+    .projects {
+      background: var(--black);
+      color: white;
+    }
+
+    .projects .section-subtitle {
+      color: #999;
+    }
+
+    .projects-header {
+      max-width: 1250px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.2);
+      color: #aaa;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      transition: .3s;
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: white;
+      color: var(--black);
+      border-color: white;
+    }
+
+    .project-grid {
+      max-width: 1250px;
+      margin: 75px auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 90px 35px;
+    }
+
+    .project {
+      cursor: pointer;
+    }
+
+    .project:nth-child(even) {
+      margin-top: 130px;
+    }
+
+    .project-image {
+      overflow: hidden;
+      position: relative;
+      background: #222;
+    }
+
+    .project-image img {
+      height: 570px;
+      object-fit: cover;
+      transition: transform 1s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .project:hover img {
+      transform: scale(1.07);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.25);
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .4s;
+    }
+
+    .project:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .view-project {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: white;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .project-info {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .project-info h3 {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+    }
+
+    .project-info p {
+      margin-top: 5px;
+      color: #888;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .project-year {
+      color: #777;
+      font-size: 10px;
+    }
+
+    /* =========================
+       WHY
+    ========================= */
+
+    .why {
+      background: var(--cream);
+    }
+
+    .why-inner {
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .why-heading {
+      max-width: 700px;
+      margin-bottom: 75px;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+    }
+
+    .why-card {
+      padding: 35px 25px 35px 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .why-card:not(:first-child) {
+      padding-left: 25px;
+    }
+
+    .why-card:last-child {
+      border-right: none;
+    }
+
+    .why-card span {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .why-card h3 {
+      margin-top: 55px;
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 500;
+    }
+
+    .why-card p {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       NUMBERS
+    ========================= */
+
+    .numbers {
+      background: #161616;
+      color: white;
+      padding: 95px 6vw;
+    }
+
+    .numbers-grid {
+      max-width: 1250px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+    }
+
+    .number-item {
+      padding: 20px 30px;
+      border-left: 1px solid rgba(255,255,255,.12);
+    }
+
+    .number-item:first-child {
+      border-left: none;
+    }
+
+    .number {
+      font-family: var(--serif);
+      font-size: 75px;
+      font-weight: 500;
+    }
+
+    .number-label {
+      color: #999;
+      margin-top: 5px;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    /* =========================
+       PROCESS
+    ========================= */
+
+    .process {
+      background: var(--cream);
+    }
+
+    .process-inner {
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .process-list {
+      margin-top: 75px;
+      border-top: 1px solid var(--border);
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 90px 250px 1fr;
+      align-items: center;
+      min-height: 145px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .process-number {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .process-item h3 {
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 500;
+    }
+
+    .process-item p {
+      max-width: 500px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       TESTIMONIAL
+    ========================= */
+
+    .testimonials {
+      background: #e9e5dc;
+      text-align: center;
+    }
+
+    .testimonial-box {
+      max-width: 850px;
+      margin: 70px auto 0;
+    }
+
+    .quote-mark {
+      font-family: var(--serif);
+      color: var(--gold);
+      font-size: 90px;
+      line-height: .5;
+    }
+
+    .quote {
+      margin-top: 35px;
+      font-family: var(--serif);
+      font-size: clamp(30px,4vw,52px);
+      line-height: 1.15;
+      font-weight: 500;
+    }
+
+    .client {
+      margin-top: 35px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    /* =========================
+       CTA
+    ========================= */
+
+    .cta {
+      min-height: 700px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.65)),
+        url("https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=2200&q=90")
+        center/cover;
+      transition: transform 1s;
+    }
+
+    .cta:hover .cta-bg {
+      transform: scale(1.03);
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+    }
+
+    .cta h2 {
+      font-family: var(--serif);
+      font-size: clamp(65px,9vw,130px);
+      line-height: .8;
+      font-weight: 500;
+    }
+
+    .cta p {
+      max-width: 480px;
+      margin: 40px 0;
+      color: #ddd;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact {
+      background: var(--cream);
+    }
+
+    .contact-grid {
+      max-width: 1250px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 9vw;
+    }
+
+    .contact-info h2 {
+      max-width: 600px;
+    }
+
+    .contact-details {
+      margin-top: 55px;
+    }
+
+    .detail {
+      margin-bottom: 30px;
+    }
+
+    .detail span {
+      display: block;
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .detail a,
+    .detail p {
+      font-size: 14px;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 25px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field.full {
+      grid-column: 1/-1;
+    }
+
+    .field label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #777;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #bbb5aa;
+      background: transparent;
+      padding: 13px 0;
+      outline: none;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--black);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .submit {
+      grid-column: 1/-1;
+      width: 190px;
+      margin-top: 15px;
+      background: var(--black);
+      color: white;
+      border: none;
+      padding: 17px 25px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .submit:hover {
+      background: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      background: var(--black);
+      color: white;
+      padding: 75px 6vw 30px;
+    }
+
+    .footer-top {
+      max-width: 1250px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 70px;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 45px;
+      letter-spacing: 8px;
+    }
+
+    .footer-tagline {
+      color: #888;
+      margin-top: 20px;
+      font-size: 12px;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    footer h4 {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 12px;
+    }
+
+    footer li a {
+      color: #aaa;
+      font-size: 11px;
+      transition: .3s;
+    }
+
+    footer li a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      max-width: 1250px;
+      margin: auto;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      display: flex;
+      justify-content: space-between;
+      color: #666;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    /* =========================
+       WHATSAPP
+    ========================= */
+
+    .whatsapp {
+      position: fixed;
+      z-index: 2000;
+      right: 25px;
+      bottom: 25px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      transition: .3s;
+    }
+
+    .whatsapp:hover {
+      transform: scale(1.1);
+    }
+
+    /* =========================
+       MODAL
+    ========================= */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.9);
+      z-index: 5000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      width: min(1000px, 95vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--cream);
+      color: var(--black);
+      position: relative;
+    }
+
+    .modal-image {
+      height: 500px;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 45px;
+    }
+
+    .modal-body h2 {
+      font-family: var(--serif);
+      font-size: 55px;
+      font-weight: 500;
+    }
+
+    .modal-body p {
+      margin-top: 20px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 700px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      border: none;
+      background: white;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    /* =========================
+       ANIMATIONS
+    ========================= */
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 900px) {
+
+      .navbar {
+        height: 72px;
+        padding: 0 5%;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links.mobile-open {
+        position: fixed;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 35px 7%;
+        background: rgba(17,17,17,.98);
+      }
+
+      .hero h1 {
+        font-size: clamp(60px, 18vw, 100px);
+        letter-spacing: -3px;
+      }
+
+      .hero-description {
+        max-width: 360px;
+      }
+
+      section {
+        padding: 90px 6%;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+      }
+
+      .about-image img {
+        height: 500px;
+      }
+
+      .services-header,
+      .projects-header {
+        display: block;
+      }
+
+      .filters {
+        margin-top: 35px;
+      }
+
+      .service {
+        grid-template-columns: 45px 1fr 30px;
+        gap: 15px;
+        padding: 25px 0;
+      }
+
+      .service p {
+        display: none;
+      }
+
+      .service h3 {
+        font-size: 27px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+        gap: 65px;
+      }
+
+      .project:nth-child(even) {
+        margin-top: 0;
+      }
+
+      .project-image img {
+        height: 470px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .why-card:nth-child(2) {
+        border-right: none;
+      }
+
+      .why-card:nth-child(3),
+      .why-card:nth-child(4) {
+        border-top: 1px solid var(--border);
+      }
+
+      .numbers-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 0;
+      }
+
+      .number-item:nth-child(3) {
+        border-left: none;
+      }
+
+      .process-item {
+        grid-template-columns: 50px 1fr;
+        padding: 30px 0;
+        gap: 15px;
+      }
+
+      .process-item p {
+        grid-column: 2;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-top > div:first-child {
+        grid-column: 1/-1;
+      }
+
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full,
+      .submit {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .logo {
+        font-size: 25px;
+        letter-spacing: 6px;
+      }
+
+      .hero-content {
+        padding-top: 30px;
+      }
+
+      .hero h1 {
+        font-size: 65px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn {
+        width: 200px;
+      }
+
+      .scroll-down {
+        display: none;
+      }
+
+      .section-title {
+        font-size: 55px;
+      }
+
+      .about-image img {
+        height: 420px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .why-card,
+      .why-card:not(:first-child) {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 30px 0;
+      }
+
+      .why-card h3 {
+        margin-top: 30px;
+      }
+
+      .numbers-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .number {
+        font-size: 55px;
+      }
+
+      .number-item {
+        padding-left: 15px;
+      }
+
+      .project-image img {
+        height: 400px;
+      }
+
+      .project-info h3 {
+        font-size: 27px;
+      }
+
+      .cta {
+        min-height: 600px;
+      }
+
+      .cta h2 {
+        font-size: 70px;
+      }
+
+      .modal-image {
+        height: 300px;
+      }
+
+      .modal-body {
+        padding: 30px;
+      }
+
+      .modal-body h2 {
+        font-size: 43px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top > div:first-child {
+        grid-column: auto;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">LUXE</div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+
+    <a href="#home" class="logo">LUXE</a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#services">SERVICES</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#process">PROCESS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+
+    <a href="#contact" class="nav-cta">START A PROJECT</a>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+  </header>
+
+
+  <!-- HERO -->
+  <main>
+
+    <section class="hero" id="home">
+
+      <div class="hero-bg"></div>
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          LUXE ARCHITECTURE & INTERIORS
+        </div>
+
+        <h1>
+          WHERE
+          <span>ARCHITECTURE</span>
+          MEETS LUXURY.
+        </h1>
+
+        <p class="hero-description">
+          We create timeless spaces that balance architecture,
+          functionality and refined living.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            Explore Projects
+          </a>
+
+          <a href="#contact" class="btn btn-outline">
+            Start A Project
+          </a>
+        </div>
+
+      </div>
+
+      <div class="scroll-down">
+        <span class="scroll-line"></span>
+        SCROLL TO EXPLORE
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+
+      <div class="about-grid">
+
+        <div class="about-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=90"
+            alt="Luxury interior">
+        </div>
+
+        <div class="about-copy reveal">
+
+          <div class="section-label">
+            01 — ABOUT LUXE
+          </div>
+
+          <h2 class="section-title">
+            WE DESIGN<br>
+            SPACES THAT<br>
+            STAY WITH YOU.
+          </h2>
+
+          <p class="about-text">
+            LUXE is a contemporary architecture and interior design
+            studio focused on creating meaningful, refined and highly
+            functional spaces.
+            <br><br>
+            From private residences to commercial environments,
+            every project is approached with a balance of creativity,
+            materiality and precision.
+          </p>
+
+          <a href="#services" class="text-link">
+            DISCOVER LUXE →
+          </a>
+
+          <div class="mini-stat">
+            <strong>10+</strong>
+            <span>
+              YEARS OF<br>
+              DESIGN THINKING
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+
+      <div class="services-header reveal">
+
+        <div>
+          <div class="section-label">
+            02 — EXPERTISE
+          </div>
+
+          <h2 class="section-title">
+            WHAT<br>WE DO
+          </h2>
+        </div>
+
+        <p class="section-subtitle">
+          FROM CONCEPT<br>
+          TO COMPLETION.
+        </p>
+
+      </div>
+
+      <div class="services-grid reveal">
+
+        <div class="service">
+          <span class="service-number">01</span>
+
+          <h3>Architecture</h3>
+
+          <p>
+            Thoughtful architectural solutions shaped around
+            context, purpose and timeless aesthetics.
+          </p>
+
+          <span class="service-arrow">→</span>
+        </div>
+
+        <div class="service">
+          <span class="service-number">02</span>
+
+          <h3>Interior Design</h3>
+
+          <p>
+            Elegant interiors designed around lifestyle,
+            functionality and material expression.
+          </p>
+
+          <span class="service-arrow">→</span>
+        </div>
+
+        <div class="service">
+          <span class="service-number">03</span>
+
+          <h3>3D Visualization</h3>
+
+          <p>
+            Photorealistic visualizations that bring ideas
+            to life before construction begins.
+          </p>
+
+          <span class="service-arrow">→</span>
+        </div>
+
+        <div class="service">
+          <span class="service-number">04</span>
+
+          <h3>Landscape Design</h3>
+
+          <p>
+            Natural environments designed to complement
+            architecture and enhance everyday living.
+          </p>
+
+          <span class="service-arrow">→</span>
+        </div>
+
+        <div class="service">
+          <span class="service-number">05</span>
+
+          <h3>Turnkey Projects</h3>
+
+          <p>
+            From concept to execution, we manage every
+            detail with precision.
+          </p>
+
+          <span class="service-arrow">→</span>
+        </div>
+
+        <div class="service">
+          <span class="service-number">06</span>
+
+          <h3>Design Consultation</h3>
+
+          <p>
+            Strategic design guidance for projects that
+            demand clarity and character.
+          </p>
+
+          <span class="service-arrow">→</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+
+      <div class="projects-header reveal">
+
+        <div>
+          <div class="section-label">
+            03 — PORTFOLIO
+          </div>
+
+          <h2 class="section-title">
+            SELECTED<br>WORK
+          </h2>
+
+          <p class="section-subtitle">
+            A CURATED SELECTION OF OUR RECENT PROJECTS.
+          </p>
+        </div>
+
+        <div class="filters">
+
+          <button class="filter active" data-filter="all">
+            ALL
+          </button>
+
+          <button class="filter" data-filter="architecture">
+            ARCHITECTURE
+          </button>
+
+          <button class="filter" data-filter="interiors">
+            INTERIORS
+          </button>
+
+          <button class="filter" data-filter="residential">
+            RESIDENTIAL
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-grid">
+
+        <!-- PROJECT 1 -->
+        <article class="project reveal"
+          data-category="architecture residential"
+          data-name="The Villa"
+          data-description="A contemporary residential project designed around light, material and connection to the landscape."
+          data-image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=90">
+
+          <div class="project-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=90"
+              alt="The Villa">
+
+            <div class="project-overlay">
+              <div class="view-project">
+                VIEW
+              </div>
+            </div>
+
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>The Villa</h3>
+              <p>Residential Architecture</p>
+            </div>
+            <span class="project-year">2026</span>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 2 -->
+        <article class="project reveal"
+          data-category="interiors residential"
+          data-name="The Courtyard"
+          data-description="A warm and minimal residence where natural materials create a calm, timeless atmosphere."
+          data-image="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=90">
+
+          <div class="project-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=90"
+              alt="The Courtyard">
+
+            <div class="project-overlay">
+              <div class="view-project">
+                VIEW
+              </div>
+            </div>
+
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>The Courtyard</h3>
+              <p>Luxury Residence</p>
+            </div>
+            <span class="project-year">2026</span>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 3 -->
+        <article class="project reveal"
+          data-category="architecture"
+          data-name="The Mono House"
+          data-description="A bold contemporary home defined by clean geometry, concrete and natural light."
+          data-image="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=90">
+
+          <div class="project-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=90"
+              alt="The Mono House">
+
+            <div class="project-overlay">
+              <div class="view-project">
+                VIEW
+              </div>
+            </div>
+
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>The Mono House</h3>
+              <p>Contemporary Architecture</p>
+            </div>
+            <span class="project-year">2025</span>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 4 -->
+        <article class="project reveal"
+          data-category="interiors"
+          data-name="The Signature"
+          data-description="An elegant interior concept combining refined textures, warm lighting and contemporary furniture."
+          data-image="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=90">
+
+          <div class="project-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=90"
+              alt="The Signature">
+
+            <div class="project-overlay">
+              <div class="view-project">
+                VIEW
+              </div>
+            </div>
+
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>The Signature</h3>
+              <p>Luxury Interior</p>
+            </div>
+            <span class="project-year">2025</span>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 5 -->
+        <article class="project reveal"
+          data-category="interiors residential"
+          data-name="Urban Residence"
+          data-description="A sophisticated urban residence balancing functionality, comfort and modern luxury."
+          data-image="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=90">
+
+          <div class="project-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=90"
+              alt="Urban Residence">
+
+            <div class="project-overlay">
+              <div class="view-project">
+                VIEW
+              </div>
+            </div>
+
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>Urban Residence</h3>
+              <p>Modern Interior</p>
+            </div>
+            <span class="project-year">2025</span>
+          </div>
+
+        </article>
+
+
+        <!-- PROJECT 6 -->
+        <article class="project reveal"
+          data-category="architecture residential"
+          data-name="Private Retreat"
+          data-description="A private retreat surrounded by nature, designed to blur the boundaries between architecture and landscape."
+          data-image="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1600&q=90">
+
+          <div class="project-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1600&q=90"
+              alt="Private Retreat">
+
+            <div class="project-overlay">
+              <div class="view-project">
+                VIEW
+              </div>
+            </div>
+
+          </div>
+
+          <div class="project-info">
+            <div>
+              <h3>Private Retreat</h3>
+              <p>Architecture + Landscape</p>
+            </div>
+            <span class="project-year">2024</span>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- WHY LUXE -->
+    <section class="why">
+
+      <div class="why-inner">
+
+        <div class="why-heading reveal">
+
+          <div class="section-label">
+            04 — PHILOSOPHY
+          </div>
+
+          <h2 class="section-title">
+            WHY<br>LUXE?
+          </h2>
+
+        </div>
+
+
+        <div class="why-grid reveal">
+
+          <div class="why-card">
+            <span>01</span>
+            <h3>DESIGN WITH PURPOSE</h3>
+            <p>
+              Every decision begins with understanding
+              how a space should feel and function.
+            </p>
+          </div>
+
+          <div class="why-card">
+            <span>02</span>
+            <h3>TIMELESS AESTHETICS</h3>
+            <p>
+              We create spaces designed to remain relevant
+              beyond changing trends.
+            </p>
+          </div>
+
+          <div class="why-card">
+            <span>03</span>
+            <h3>ATTENTION TO DETAIL</h3>
+            <p>
+              Materials, proportions and finishes are
+              considered down to the smallest detail.
+            </p>
+          </div>
+
+          <div class="why-card">
+            <span>04</span>
+            <h3>END-TO-END EXECUTION</h3>
+            <p>
+              From concept to completion, we keep the
+              vision consistent throughout the journey.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- NUMBERS -->
+    <section class="numbers">
+
+      <div class="numbers-grid reveal">
+
+        <div class="number-item">
+          <div class="number" data-target="50">0+</div>
+          <div class="number-label">PROJECTS</div>
+        </div>
+
+        <div class="number-item">
+          <div class="number" data-target="10">0+</div>
+          <div class="number-label">YEARS EXPERIENCE</div>
+        </div>
+
+        <div class="number-item">
+          <div class="number" data-target="25">0+</div>
+          <div class="number-label">CITIES REACHED</div>
+        </div>
+
+        <div class="number-item">
+          <div class="number">100%</div>
+          <div class="number-label">DESIGN COMMITMENT</div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROCESS -->
+    <section class="process" id="process">
+
+      <div class="process-inner">
+
+        <div class="reveal">
+
+          <div class="section-label">
+            05 — OUR METHOD
+          </div>
+
+          <h2 class="section-title">
+            OUR<br>PROCESS
+          </h2>
+
+          <p class="section-subtitle">
+            FROM FIRST IDEA TO FINAL DETAIL.
+          </p>
+
+        </div>
+
+
+        <div class="process-list reveal">
+
+          <div class="process-item">
+            <span class="process-number">01</span>
+            <h3>DISCOVER</h3>
+            <p>
+              Understanding your vision, requirements,
+              lifestyle and the context of your space.
+            </p>
+          </div>
+
+          <div class="process-item">
+            <span class="process-number">02</span>
+            <h3>DEFINE</h3>
+            <p>
+              Developing the design direction, mood,
+              materials and overall concept.
+            </p>
+          </div>
+
+          <div class="process-item">
+            <span class="process-number">03</span>
+            <h3>DESIGN</h3>
+            <p>
+              Transforming ideas into detailed architectural
+              and interior design solutions.
+            </p>
+          </div>
+
+          <div class="process-item">
+            <span class="process-number">04</span>
+            <h3>DEVELOP</h3>
+            <p>
+              Refining drawings, materials, visualization
+              and execution details.
+            </p>
+          </div>
+
+          <div class="process-item">
+            <span class="process-number">05</span>
+            <h3>DELIVER</h3>
+            <p>
+              Bringing the final vision to life with
+              precision and attention to detail.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- TESTIMONIAL -->
+    <section class="testimonials">
+
+      <div class="section-label reveal">
+        06 — CLIENT VOICES
+      </div>
+
+      <div class="testimonial-box reveal">
+
+        <div class="quote-mark">“</div>
+
+        <div class="quote" id="quote">
+          LUXE transformed our ideas into a home
+          that feels completely personal.
+          Every detail was handled beautifully.
+        </div>
+
+        <div class="client" id="client">
+          PRIVATE RESIDENCE CLIENT
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CTA -->
+    <section class="cta">
+
+      <div class="cta-bg"></div>
+
+      <div class="cta-content reveal">
+
+        <div class="section-label">
+          YOUR NEXT SPACE
+        </div>
+
+        <h2>
+          LET'S CREATE<br>
+          SOMETHING<br>
+          TIMELESS.
+        </h2>
+
+        <p>
+          Have a space in mind? Let's turn your vision
+          into an environment that feels distinctly yours.
+        </p>
+
+        <a href="#contact" class="btn btn-primary">
+          START YOUR PROJECT
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+
+          <div class="section-label">
+            07 — CONTACT
+          </div>
+
+          <h2 class="section-title">
+            START A<br>
+            CONVERSATION.
+          </h2>
+
+          <div class="contact-details">
+
+            <div class="detail">
+              <span>EMAIL</span>
+              <a href="mailto:kailanirlep2@gmail.com">
+  kailanirlep2@gmail.com
+</a>
+            </div>
+
+            <div class="detail">
+              <span>PHONE</span>
+              <a href="tel:+919574896055">
+                +91 95748 96055
+              </a>
+            </div>
+
+            <div class="detail">
+              <span>LOCATION</span>
+              <p>Ahmedabad, Gujarat, India</p>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <form class="contact-form reveal" id="contactForm">
+
+          <div class="field">
+            <label>YOUR NAME</label>
+            <input type="text" required placeholder="Your name">
+          </div>
+
+          <div class="field">
+            <label>EMAIL</label>
+            <input type="email" required placeholder="your@email.com">
+          </div>
+
+          <div class="field">
+            <label>PHONE</label>
+            <input type="tel" placeholder="+91">
+          </div>
+
+          <div class="field">
+            <label>PROJECT TYPE</label>
+
+            <select>
+              <option>Architecture</option>
+              <option>Interior Design</option>
+              <option>Renovation</option>
+              <option>Commercial</option>
+              <option>Residential</option>
+              <option>Landscape</option>
+            </select>
+
+          </div>
+
+          <div class="field">
+            <label>LOCATION</label>
+            <input type="text" placeholder="Project location">
+          </div>
+
+          <div class="field">
+            <label>BUDGET</label>
+
+            <select>
+              <option>₹10L – ₹25L</option>
+              <option>₹25L – ₹50L</option>
+              <option>₹50L – ₹1Cr</option>
+              <option>₹1Cr+</option>
+              <option>Prefer to Discuss</option>
+            </select>
+
+          </div>
+
+          <div class="field full">
+            <label>MESSAGE</label>
+            <textarea placeholder="Tell us about your project..."></textarea>
+          </div>
+
+          <button class="submit" type="submit">
+            SEND ENQUIRY →
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-top">
+
+      <div>
+        <div class="footer-logo">LUXE</div>
+
+        <p class="footer-tagline">
+          Where Architecture Meets Luxury.
+          Creating timeless spaces through
+          thoughtful design.
+        </p>
+      </div>
+
+      <div>
+        <h4>NAVIGATION</h4>
+
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>SOCIAL</h4>
+
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Pinterest</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>CONTACT</h4>
+
+        <ul>
+          <li>
+            <a href="mailto:hello@luxestudio.in">
+              hello@luxestudio.in
+            </a>
+          </li>
+
+          <li>
+            <a href="tel:+919574896055">
+              +91 95748 96055
+            </a>
+          </li>
+
+          <li>
+            <a href="#">
+              Ahmedabad, Gujarat
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <span>
+        © 2026 LUXE. ALL RIGHTS RESERVED.
+      </span>
+
+      <span>
+        ARCHITECTURE • INTERIORS • DESIGN
+      </span>
+
+    </div>
+
+  </footer>
+
+
+  <!-- WHATSAPP -->
+  <a
+    class="whatsapp"
+    href="https://wa.me/919574896055"
+    target="_blank"
+    aria-label="WhatsApp">
+    ☎
+  </a>
+
+
+  <!-- PROJECT MODAL -->
+  <div class="modal" id="projectModal">
+
+    <div class="modal-content">
+
+      <button class="modal-close" id="modalClose">
+        ×
+      </button>
+
+      <img class="modal-image" id="modalImage" src="" alt="Project">
+
+      <div class="modal-body">
+
+        <div class="section-label">
+          LUXE PROJECT
+        </div>
+
+        <h2 id="modalTitle">
+          Project
+        </h2>
+
+        <p id="modalDescription">
+          Project description.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* =========================
+       LOADER
+    ========================= */
+
+    window.addEventListener("load", () => {
+
+      setTimeout(() => {
+        document.getElementById("loader")
+          .classList.add("hide");
+      }, 900);
+
+    });
+
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+
+      if (window.scrollY > 60) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+
+    });
+
+
+    /* =========================
+       MOBILE MENU
+    ========================= */
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+
+      navLinks.classList.toggle("mobile-open");
+
+      menuBtn.textContent =
+        navLinks.classList.contains("mobile-open")
+          ? "×"
+          : "☰";
+
+    });
+
+    document.querySelectorAll(".nav-links a")
+      .forEach(link => {
+
+        link.addEventListener("click", () => {
+
+          navLinks.classList.remove("mobile-open");
+          menuBtn.textContent = "☰";
+
+        });
+
+      });
+
+
+    /* =========================
+       SCROLL REVEAL
+    ========================= */
+
+    const revealObserver = new IntersectionObserver(
+      entries => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+
+        });
+
+      },
+      {
+        threshold: .12
+      }
+    );
+
+    document.querySelectorAll(".reveal")
+      .forEach(el => revealObserver.observe(el));
+
+
+    /* =========================
+       PROJECT FILTER
+    ========================= */
+
+    const filters = document.querySelectorAll(".filter");
+    const projects = document.querySelectorAll(".project");
+
+    filters.forEach(filter => {
+
+      filter.addEventListener("click", () => {
+
+        filters.forEach(btn =>
+          btn.classList.remove("active")
+        );
+
+        filter.classList.add("active");
+
+        const category = filter.dataset.filter;
+
+        projects.forEach(project => {
+
+          const categories = project.dataset.category;
+
+          if (
+            category === "all" ||
+            categories.includes(category)
+          ) {
+            project.style.display = "";
+          } else {
+            project.style.display = "none";
+          }
+
+        });
+
+      });
+
+    });
+
+
+    /* =========================
+       PROJECT MODAL
+    ========================= */
+
+    const modal = document.getElementById("projectModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalClose = document.getElementById("modalClose");
+
+    projects.forEach(project => {
+
+      project.addEventListener("click", () => {
+
+        modalImage.src = project.dataset.image;
+        modalTitle.textContent = project.dataset.name;
+        modalDescription.textContent =
+          project.dataset.description;
+
+        modal.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+      });
+
+    });
+
+    modalClose.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", e => {
+
+      if (e.target === modal) {
+        closeModal();
+      }
+
+    });
+
+    function closeModal() {
+
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+
+    }
+
+
+    /* =========================
+       NUMBER COUNTER
+    ========================= */
+
+    const counters = document.querySelectorAll(".number[data-target]");
+
+    let countersStarted = false;
+
+    const counterObserver = new IntersectionObserver(
+      entries => {
+
+        if (
+          entries[0].isIntersecting &&
+          !countersStarted
+        ) {
+
+          countersStarted = true;
+
+          counters.forEach(counter => {
+
+            const target =
+              Number(counter.dataset.target);
+
+            let current = 0;
+
+            const increment =
+              Math.max(1, Math.ceil(target / 40));
+
+            const timer = setInterval(() => {
+
+              current += increment;
+
+              if (current >= target) {
+
+                current = target;
+                clearInterval(timer);
+
+              }
+
+              counter.textContent = current + "+";
+
+            }, 35);
+
+          });
+
+        }
+
+      },
+      {
+        threshold: .5
+      }
+    );
+
+    const numbersSection =
+      document.querySelector(".numbers");
+
+    counterObserver.observe(numbersSection);
+
+
+    /* =========================
+       TESTIMONIAL ROTATION
+    ========================= */
+
+    const testimonials = [
+
+      {
+        quote:
+        "LUXE transformed our ideas into a home that feels completely personal. Every detail was handled beautifully.",
+        client:
+        "PRIVATE RESIDENCE CLIENT"
+      },
+
+      {
+        quote:
+        "From the first concept to execution, the entire experience was thoughtful, professional and incredibly detailed.",
+        client:
+        "COMMERCIAL CLIENT"
+      },
+
+      {
+        quote:
+        "Beautiful design, exceptional attention to detail and a very smooth process.",
+        client:
+        "RESIDENTIAL CLIENT"
+      }
+
+    ];
+
+    let testimonialIndex = 0;
+
+    setInterval(() => {
+
+      testimonialIndex =
+        (testimonialIndex + 1) %
+        testimonials.length;
+
+      const quote =
+        document.getElementById("quote");
+
+      const client =
+        document.getElementById("client");
+
+      quote.style.opacity = "0";
+
+      setTimeout(() => {
+
+        quote.textContent =
+          testimonials[testimonialIndex].quote;
+
+        client.textContent =
+          testimonials[testimonialIndex].client;
+
+        quote.style.opacity = "1";
+
+      }, 400);
+
+    }, 5000);
+
+
+    /* =========================
+       CONTACT FORM
+    ========================= */
+
+    document.getElementById("contactForm")
+      .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        alert(
+          "Thank you. Your enquiry has been received. The LUXE team will get back to you shortly."
+        );
+
+        this.reset();
+
+      });
+
+
+    /* =========================
+       ESCAPE MODAL
+    ========================= */
+
+    document.addEventListener("keydown", e => {
+
+      if (e.key === "Escape") {
+        closeModal();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
